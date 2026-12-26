@@ -1,0 +1,80 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #1e1e1e;
+    color: white;
+    max-width: 420px;
+    margin: auto;
+    padding: 16px;
+  }
+  select, input, button {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 18px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+  }
+  button {
+    background: #29b6f6;
+    color: black;
+    font-weight: bold;
+  }
+  h2 {
+    color: #29b6f6;
+  }
+</style>
+<h1>Mi app de doblado</h1>
+<p>Codo de 90° en EMT</p>
+
+<select id="tubo">
+  <option value="5">½ pulgada</option>
+  <option value="6">¾ pulgada</option>
+  <option value="8">1 pulgada</option>
+</select>
+
+<input id="altura" type="number" placeholder="Altura en pulgadas">
+<button onclick="calcular()">Calcular</button>
+<h2 id="res"></h2>
+
+<script>
+function calcular() {
+  const descuento = Number(tubo.value);
+  const h = Number(altura.value);
+
+  if (h <= descuento) {
+    res.textContent = 'La altura debe ser mayor que ' + descuento + ' pulgadas';
+  } else {
+    res.textContent = 'Marca a ' + (h - descuento) + ' pulgadas';
+  }
+}
+</script>
+
+<hr>
+<h2>Offset</h2>
+
+<select id="angulo">
+  <option value="2">30°</option>
+  <option value="1.4">45°</option>
+  <option value="2.6">22.5°</option>
+</select>
+
+<input id="salto" type="number" placeholder="Altura del offset en pulgadas">
+<button onclick="offset()">Calcular</button>
+<h2 id="res2"></h2>
+
+<script>
+function offset() {
+  const h = Number(salto.value);
+
+  if (h <= 0) {
+    res2.textContent = 'Escribe una altura mayor que 0';
+  } else {
+    const distancia = h * Number(angulo.value);
+    res2.textContent = 'Separa las marcas ' + distancia.toFixed(2) + ' pulgadas';
+  }
+}
+</script>
