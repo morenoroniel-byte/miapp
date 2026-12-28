@@ -1,80 +1,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #1e1e1e;
-    color: white;
-    max-width: 420px;
-    margin: auto;
-    padding: 16px;
-  }
-  select, input, button {
-    width: 100%;
-    box-sizing: border-box;
-    font-size: 18px;
-    padding: 14px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    border: none;
-  }
-  button {
-    background: #29b6f6;
-    color: black;
-    font-weight: bold;
-  }
-  h2 {
-    color: #29b6f6;
-  }
+  body { font-family: Arial, sans-serif; background: #1e1e1e; color: white; max-width: 420px; margin: auto; padding: 16px; }
+  select, input, button { width: 100%; box-sizing: border-box; font-size: 18px; padding: 14px; margin-bottom: 10px; border-radius: 8px; border: none; }
+  button { background: #ffb000; color: black; font-weight: bold; }
+  h2 { color: #ffb000; }
+  svg { width: 100%; fill: white; }
+  path { fill: none; stroke: silver; stroke-width: 10; }
+  circle { fill: red; }
 </style>
-<h1>Mi app de doblado</h1>
-<p>Codo de 90° en EMT</p>
 
+<h1>Mi app de doblado</h1>
+
+<h2>Codo de 90°</h2>
+<svg viewBox="0 0 300 150">
+  <path d="M20 120 H190 Q220 120 220 90 V20"/>
+  <text x="230" y="70">Altura</text>
+</svg>
 <select id="tubo">
   <option value="5">½ pulgada</option>
   <option value="6">¾ pulgada</option>
   <option value="8">1 pulgada</option>
 </select>
-
 <input id="altura" type="number" placeholder="Altura en pulgadas">
 <button onclick="calcular()">Calcular</button>
 <h2 id="res"></h2>
 
-<script>
-function calcular() {
-  const descuento = Number(tubo.value);
-  const h = Number(altura.value);
-
-  if (h <= descuento) {
-    res.textContent = 'La altura debe ser mayor que ' + descuento + ' pulgadas';
-  } else {
-    res.textContent = 'Marca a ' + (h - descuento) + ' pulgadas';
-  }
-}
-</script>
-
 <hr>
 <h2>Offset</h2>
-
+<svg viewBox="0 0 300 150">
+  <path d="M20 110 H100 L180 40 H280"/>
+  <circle cx="100" cy="110" r="6"/>
+  <circle cx="180" cy="40" r="6"/>
+</svg>
 <select id="angulo">
   <option value="2">30°</option>
   <option value="1.4">45°</option>
   <option value="2.6">22.5°</option>
 </select>
-
-<input id="salto" type="number" placeholder="Altura del offset en pulgadas">
+<input id="salto" type="number" placeholder="Altura del offset">
 <button onclick="offset()">Calcular</button>
 <h2 id="res2"></h2>
 
+<hr>
+<h2>Saddle de 3 puntos (45°)</h2>
+<svg viewBox="0 0 300 150">
+  <path d="M20 110 H90 L150 50 L210 110 H280"/>
+  <circle cx="90" cy="110" r="6"/>
+  <circle cx="150" cy="50" r="6"/>
+  <circle cx="210" cy="110" r="6"/>
+  <text x="65" y="140">22.5°</text>
+  <text x="138" y="30">45°</text>
+  <text x="195" y="140">22.5°</text>
+</svg>
+<input id="obst" type="number" placeholder="Altura del obstáculo">
+<input id="dist" type="number" placeholder="Del extremo al centro del obstáculo">
+<button onclick="saddle()">Calcular</button>
+<h2 id="res3" style="white-space: pre-line"></h2>
+
 <script>
+function calcular() {
+  const d = Number(tubo.value);
+  const h = Number(altura.value);
+  res.textContent = h > d ? 'Marca a ' + (h - d) + ' pulgadas'
+                          : 'La altura debe ser mayor que ' + d;
+}
+
 function offset() {
   const h = Number(salto.value);
+  res2.textContent = h > 0 ? 'Separa las marcas ' + (h * Number(angulo.value)).toFixed(2) + ' pulgadas'
+                           : 'Escribe una altura mayor que 0';
+}
 
-  if (h <= 0) {
-    res2.textContent = 'Escribe una altura mayor que 0';
+function saddle() {
+  const h = Number(obst.value);
+  const d = Number(dist.value);
+  const centro = d + h * 3 / 16;
+  const lado = h * 2.5;
+  if (h <= 0 || d <= 0 || centro <= lado) {
+    res3.textContent = 'Revisa las medidas';
   } else {
-    const distancia = h * Number(angulo.value);
-    res2.textContent = 'Separa las marcas ' + distancia.toFixed(2) + ' pulgadas';
+    res3.textContent =
+      'Marca 1: ' + (centro - lado).toFixed(2) + ' pulg\n' +
+      'Marca central: ' + centro.toFixed(2) + ' pulg\n' +
+      'Marca 3: ' + (centro + lado).toFixed(2) + ' pulg';
   }
 }
 </script>
