@@ -8,6 +8,8 @@
   svg { width: 100%; fill: white; }
   path { fill: none; stroke: silver; stroke-width: 10; }
   circle { fill: red; }
+  summary { font-size: 18px; padding: 10px 0; cursor: pointer; }
+li { margin-bottom: 8px; line-height: 1.4; }
 </style>
 
 <h1>Mi app de doblado</h1>
@@ -17,6 +19,15 @@
   <path d="M20 120 H190 Q220 120 220 90 V20"/>
   <text x="230" y="70">Altura</text>
 </svg>
+<details>
+  <summary>📘 Cómo hacerlo</summary>
+  <ol>
+    <li>Resta el descuento a la altura y marca el tubo.</li>
+    <li>Pon la flecha en la marca, mirando hacia el extremo que mediste.</li>
+    <li>Con el tubo en el piso, presiona el pedal y dobla hasta 90°.</li>
+    <li>Comprueba con el nivel y mide la altura.</li>
+  </ol>
+</details>
 <select id="tubo">
   <option value="5">½ pulgada</option>
   <option value="6">¾ pulgada</option>
@@ -33,6 +44,16 @@
   <circle cx="100" cy="110" r="6"/>
   <circle cx="180" cy="40" r="6"/>
 </svg>
+<details>
+  <summary>📘 Cómo hacerlo</summary>
+  <ol>
+    <li>Haz dos marcas con la separación que indica la app.</li>
+    <li>Pon la flecha en la primera marca y dobla al ángulo elegido.</li>
+    <li>Gira el tubo 180°, sin cambiar la dirección de la flecha.</li>
+    <li>Pon la segunda marca en la flecha y dobla al mismo ángulo.</li>
+    <li>Comprueba que los dos dobleces queden en el mismo plano.</li>
+  </ol>
+</details>
 <select id="angulo">
   <option value="2">30°</option>
   <option value="1.4">45°</option>
@@ -53,6 +74,16 @@
   <text x="138" y="30">45°</text>
   <text x="195" y="140">22.5°</text>
 </svg>
+<details>
+  <summary>📘 Cómo hacerlo</summary>
+  <ol>
+    <li>Haz las tres marcas.</li>
+    <li>Pon la marca central en la muesca de saddle y dobla a 45°.</li>
+    <li>Gira el tubo 180°.</li>
+    <li>Dobla cada lado a 22.5°, con la flecha en la marca y mirando hacia el centro.</li>
+    <li>Comprueba que todo quede en el mismo plano.</li>
+  </ol>
+</details>
 <input id="obst" type="number" placeholder="Altura del obstáculo">
 <input id="dist" type="number" placeholder="Del extremo al centro del obstáculo">
 <button onclick="saddle()">Calcular</button>
